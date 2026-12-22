@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  --bg-gutter: #ebdcb9;
+  --bg-parchment: #f8f3ea;
+  --bg-surface: #faf6ef;
+  --bg-surface-alt: #faf4eb;
+  --bg-pill-muted: #f3eae0;
+
+  --crimson-primary: #731924;
+  --crimson-hover: #5c131c;
+  --crimson-deep: #3b050d;
+  --crimson-darkest: #1a050a;
+
+  --gold-bronze: #8b6834;
+  --gold-metallic: #c5a059;
+  --gold-bright: #ecc876;
+  --gold-ivory-border: #fff5db;
+
+  --ink-body: #352520;
+  --ink-ivory: #fdfbf7;
+  --ink-olive: #1e2b18;
+}
+
+@theme inline {
+  --color-gutter: var(--bg-gutter);
+  --color-parchment: var(--bg-parchment);
+  --color-surface: var(--bg-surface);
+  --color-crimson: var(--crimson-primary);
+  --color-crimson-deep: var(--crimson-deep);
+  --color-gold-bronze: var(--gold-bronze);
+  --color-gold-metallic: var(--gold-metallic);
+  --color-gold-bright: var(--gold-bright);
+  --color-ink: var(--ink-body);
+
+  --font-cinzel: var(--font-cinzel), Georgia, serif;
+  --font-forum: var(--font-forum), Georgia, serif;
+  --font-cormorant: var(--font-cormorant), Georgia, serif;
+  --font-display: var(--font-display), Georgia, serif;
+  --font-script: var(--font-script), cursive;
+  --font-montserrat: var(--font-montserrat), sans-serif;
+  --font-baskerville: var(--font-baskerville), Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-gutter);
+    color: var(--ink-body);
+    font-family: var(--font-baskerville), Georgia, serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Global subtle handmade cotton paper grain overlay matching reference */
+  body::before {
+    content: "";
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+  }
+}
+
+@keyframes gold-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes hero-name-sweep {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+.cta-gold-sheen {
+  background-image: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 245, 219, 0.45) 50%,
+    transparent 75%
+  );
+  background-size: 220% 100%;
+  animation: gold-shimmer 4.2s ease-in-out infinite;
+}
+
+/* Hero couple name animated light sweep (solid burgundy base + moving champagne highlight) */
+.hero-name-sweep {
+  background-image: linear-gradient(
+    110deg,
+    transparent 36%,
+    rgba(255, 240, 222, 0.78) 50%,
+    transparent 64%
+  );
+  background-size: 230% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: hero-name-sweep 7.6s linear infinite;
+}
+
+.hero-name-sweep-delayed {
+  animation-delay: 1.9s;
+}
+
+/* Scoped Peacock Video Hero Backdrop */
+.peacock-hero {
+  --peacock-bg: #e2e8e1;
+  background-color: var(--peacock-bg);
+  isolation: isolate;
+}
+
+/* Crisp subtle dark drop shadow so white hero typography reads cleanly over the peacock artwork */
+.hero-text-halo {
+  text-shadow: 0 1px 6px rgba(18, 24, 22, 0.55);
+}
+
+.peacock-hero .rv {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) calc(var(--d, 0) * 90ms),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) calc(var(--d, 0) * 90ms),
+    filter 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) calc(var(--d, 0) * 90ms);
+}
+
+.peacock-hero.is-revealed .rv {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.peacock-hero.is-reduced .rv {
+  transition: none !important;
+}
+
+.peacock-thumb {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #1f55a8 0%,
+    #0e7a5f 52%,
+    #0f1d1c 100%
+  );
+}
+
+.peacock-thumb-alt {
+  background: radial-gradient(
+    circle at 65% 35%,
+    #0e7a5f 0%,
+    #1f55a8 52%,
+    #0f1d1c 100%
+  );
+}
