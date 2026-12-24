@@ -488,7 +488,7 @@ interface CelebrationVenueSectionProps {
 }
 
 /**
- * Phase 5: "CELEBRATION VENUE" / "SRI NARAYANA VANAM" (#venue)
+ * Phase 5: "CELEBRATION VENUE" / "SUBHEDAR EMPIRE, MANMAD" (#venue)
  * Based on the Pinterest scalloped sandstone arch & royal peacock cutout
  * (`https://pin.it/3auK5AH3q`). On scroll, matching painted pink lotus buds
  * glide smoothly in from both sides and unfurl petal-by-petal into full blooms
@@ -496,7 +496,7 @@ interface CelebrationVenueSectionProps {
  * and the royal blue peacock completely unobstructed.
  */
 export function CelebrationVenueSection({
-  mapUrl = "https://www.google.com/maps/search/?api=1&query=Financial+District+Gachibowli+Hyderabad+Telangana",
+  mapUrl = "https://www.google.com/maps/search/?api=1&query=Subhedar+Empire+Manmad",
 }: CelebrationVenueSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -680,7 +680,7 @@ export function CelebrationVenueSection({
           variants={itemVariants}
           className="mb-1 font-[family-name:var(--font-cinzel)] text-[1.15rem] font-normal leading-[1.18] tracking-[0.04em] text-[#731924] uppercase min-[420px]:text-[1.4rem]"
         >
-          SRI NARAYANA VANAM
+          SUBHEDAR EMPIRE
         </motion.h2>
 
         {/* 3. Golden Lotus Divider */}
@@ -694,12 +694,10 @@ export function CelebrationVenueSection({
           className="mb-4 max-w-[235px] min-[420px]:mb-5"
         >
           <p className="mb-[2px] font-[family-name:var(--font-cormorant)] text-[12.5px] font-semibold leading-[1.3] text-[#352520] min-[420px]:text-[14px]">
-            Sri Narayana Vanam Mahal,
-            <br />
-            Financial District
+            Subhedar Empire
           </p>
           <p className="font-[family-name:var(--font-cormorant)] text-[12px] font-semibold leading-[1.3] text-[#8B6834] min-[420px]:text-[13.5px]">
-            Gachibowli, Hyderabad, Telangana
+            Manmad
           </p>
         </motion.div>
 

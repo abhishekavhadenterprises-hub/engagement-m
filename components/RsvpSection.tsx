@@ -32,8 +32,8 @@ function downloadEngagementCalendar(guestName: string) {
     "DTSTAMP:20261222T000000Z",
     "DTSTART:20270101T053000Z",
     "DTEND:20270101T093000Z",
-    "SUMMARY:Engagement Ceremony — Abhishek & Anaya",
-    "LOCATION:Sri Narayana Vanam Mahal, Financial District, Gachibowli, Hyderabad, Telangana",
+    "SUMMARY:Engagement Ceremony — Shweta & Anuj",
+    "LOCATION:Subhedar Empire, Manmad",
     `DESCRIPTION:Reserved for ${guestName}. We look forward to celebrating our engagement with you.`,
     "END:VEVENT",
     "END:VCALENDAR",
@@ -43,7 +43,7 @@ function downloadEngagementCalendar(guestName: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "abhishek-anaya-engagement.ics";
+  link.download = "shweta-anuj-engagement.ics";
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

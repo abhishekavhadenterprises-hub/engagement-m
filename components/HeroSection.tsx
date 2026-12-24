@@ -333,13 +333,13 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
           <LotusDivider width={110} />
         </div>
 
-        {/* 3. Groom Name */}
+        {/* 3. Bride Name */}
         <div
-          aria-label="Abhishek"
+          aria-label="Shweta"
           className="rv box-border w-full px-[6px]"
           style={{ "--d": 2 } as React.CSSProperties}
         >
-          <ShimmerCoupleName name="Abhishek" />
+          <ShimmerCoupleName name="Shweta" />
         </div>
 
         {/* 4. Calligraphic Ampersand Row */}
@@ -364,13 +364,13 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
           />
         </div>
 
-        {/* 5. Bride Name */}
+        {/* 5. Groom Name */}
         <div
-          aria-label="Anaya"
+          aria-label="Anuj"
           className="rv box-border w-full px-[6px]"
           style={{ "--d": 4 } as React.CSSProperties}
         >
-          <ShimmerCoupleName name="Anaya" delayed />
+          <ShimmerCoupleName name="Anuj" delayed />
         </div>
 
         {/* 6. Subtitle */}
@@ -556,7 +556,7 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
           </div>
 
           <span className="hero-text-halo mt-[4px] font-[family-name:var(--font-cinzel)] text-[1.1rem] font-bold leading-[1.15] tracking-[0.06em] text-white uppercase">
-            11:00 AM ONWARDS
+            12:00 PM ONWARDS
           </span>
         </div>
 
@@ -578,7 +578,7 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
             </svg>
           </div>
           <p className="hero-text-halo font-[family-name:var(--font-cinzel)] text-[1.1rem] font-bold leading-[1.15] tracking-[0.06em] text-white uppercase">
-            SRI NARAYANA VANAM
+            SUBHEDAR EMPIRE, MANMAD
           </p>
         </div>
       </div>

@@ -77,9 +77,9 @@ function resolveSiteUrl(): string {
 
 const siteUrl = resolveSiteUrl();
 const isHttps = siteUrl.startsWith("https://");
-const ogTitle = "Abhishek & Anaya — Engagement Invitation";
+const ogTitle = "Shweta & Anuj — Engagement Invitation";
 const ogDescription =
-  "Join us to celebrate the engagement of Abhishek & Anaya on 1 January 2027 at Sri Narayana Vanam. Your presence and blessings mean the world to us.";
+  "Join us to celebrate the engagement of Shweta & Anuj on 1 January 2027 at Subhedar Empire, Manmad. Your presence and blessings mean the world to us.";
 const ogImagePath = "/images/og-engagement.jpg";
 
 export const metadata: Metadata = {
@@ -103,7 +103,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "Abhishek and Anaya smiling together beneath marigold garlands",
+        alt: "Shweta and Anuj smiling together beneath marigold garlands",
       },
     ],
   },
@@ -114,7 +114,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: ogImagePath,
-        alt: "Abhishek and Anaya smiling together beneath marigold garlands",
+        alt: "Shweta and Anuj smiling together beneath marigold garlands",
       },
     ],
   },

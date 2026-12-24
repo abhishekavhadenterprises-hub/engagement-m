@@ -43,7 +43,7 @@ export default function Home() {
   return (
     <div className="flex min-h-[100svh] items-start justify-center bg-[#EBDCB9]">
       {/* Centered 480px Mobile Invitation Frame */}
-      <main className="relative min-h-[100svh] w-full max-w-[min(100%,65svh)] overflow-x-hidden bg-[#F8F3EA] shadow-[0_0_80px_rgba(40,10,15,0.25)] min-[1025px]:max-w-[480px]">
+      <main className="relative min-h-[100svh] w-full max-w-[min(100%,65svh)] overflow-x-clip bg-[#F8F3EA] shadow-[0_0_80px_rgba(40,10,15,0.25)] min-[1025px]:max-w-[480px]">
         {/* Phase 1: Sealed Opening Envelope */}
         <OpeningEnvelope
           isOpen={isEnvelopeOpen}
@@ -62,7 +62,7 @@ export default function Home() {
         {/* Phase 4: Auspicious Invitation — Dear Friends & Family */}
         <AuspiciousInvitationSection />
 
-        {/* Phase 5: Celebration Venue — Sri Narayana Vanam */}
+        {/* Phase 5: Celebration Venue — Subhedar Empire, Manmad */}
         <CelebrationVenueSection />
 
         {/* Phase 6: Timeline of Events — Wedding Schedule */}
