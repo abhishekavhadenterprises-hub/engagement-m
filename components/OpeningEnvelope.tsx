@@ -375,8 +375,8 @@ export function OpeningEnvelope({ isOpen, onOpen }: OpeningEnvelopeProps) {
                   aria-hidden="true"
                   className="cta-gold-sheen pointer-events-none absolute inset-0"
                 />
-                <span className="relative whitespace-nowrap font-[family-name:var(--font-cinzel)] text-[11.5px] font-semibold tracking-[0.28em] text-[#3B050D] uppercase md:text-[13px]">
-                  TAP TO OPEN
+                <span className="relative whitespace-nowrap font-[family-name:var(--font-devanagari-serif)] text-[13px] font-semibold tracking-[0.02em] text-[#3B050D] md:text-[14.5px]">
+                  उघडण्यासाठी स्पर्श करा
                 </span>
               </div>
 

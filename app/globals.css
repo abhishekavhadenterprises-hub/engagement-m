@@ -33,13 +33,15 @@
   --color-gold-bright: var(--gold-bright);
   --color-ink: var(--ink-body);
 
-  --font-cinzel: var(--font-cinzel), Georgia, serif;
-  --font-forum: var(--font-forum), Georgia, serif;
-  --font-cormorant: var(--font-cormorant), Georgia, serif;
-  --font-display: var(--font-display), Georgia, serif;
-  --font-script: var(--font-script), cursive;
-  --font-montserrat: var(--font-montserrat), sans-serif;
-  --font-baskerville: var(--font-baskerville), Georgia, serif;
+  --font-cinzel: var(--font-cinzel), var(--font-devanagari-serif), Georgia, serif;
+  --font-forum: var(--font-forum), var(--font-devanagari-serif), Georgia, serif;
+  --font-cormorant: var(--font-cormorant), var(--font-devanagari-serif), Georgia, serif;
+  --font-display: var(--font-display), var(--font-devanagari-display), Georgia, serif;
+  --font-script: var(--font-script), var(--font-devanagari-display), cursive;
+  --font-montserrat: var(--font-montserrat), var(--font-devanagari-serif), sans-serif;
+  --font-baskerville: var(--font-baskerville), var(--font-devanagari-serif), Georgia, serif;
+  --font-devanagari-display: var(--font-devanagari-display), var(--font-devanagari-serif), Georgia, serif;
+  --font-devanagari-serif: var(--font-devanagari-serif), Georgia, serif;
 }
 
 @layer base {

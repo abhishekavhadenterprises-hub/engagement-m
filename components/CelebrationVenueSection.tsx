@@ -9,42 +9,8 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-
-/**
- * Shared 3-shape downward golden lotus divider extracted from Southern Serenade (Component E).
- */
-function LotusDivider({ width = 104 }: { width?: number }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="mx-auto my-[6px] flex items-center justify-center gap-[8px]"
-      style={{ width }}
-    >
-      <span className="h-[0.8px] flex-1 bg-[#C5A059] opacity-65" />
-      <svg
-        viewBox="0 0 32 16"
-        width="26"
-        height="13"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0"
-      >
-        <path
-          d="M16 15 C16 15 9 8 7 3 C10 5 13 6 16 6 C19 6 22 5 25 3 C23 8 16 15 16 15Z"
-          fill="#C5A059"
-          opacity="0.9"
-        />
-        <path
-          d="M16 15 C16 15 12 10 11 5 C13 7 15 8 16 8 C17 8 19 7 21 5 C20 10 16 15 16 15Z"
-          fill="#C5A059"
-          opacity="0.65"
-        />
-        <circle cx="16" cy="4.5" r="1.3" fill="#C5A059" />
-      </svg>
-      <span className="h-[0.8px] flex-1 bg-[#C5A059] opacity-65" />
-    </div>
-  );
-}
+import { RosePetals } from "./RosePetals";
+import { LotusDivider, parchmentTextShadow } from "./InvitationOrnaments";
 
 const stackVariants = {
   hidden: {},
@@ -496,7 +462,7 @@ interface CelebrationVenueSectionProps {
  * and the royal blue peacock completely unobstructed.
  */
 export function CelebrationVenueSection({
-  mapUrl = "https://www.google.com/maps/search/?api=1&query=Subhedar+Empire+Manmad",
+  mapUrl = "https://www.google.com/maps/search/?api=1&query=Subhedar+Empire+Nimon+Umrane+Road+Manmad",
 }: CelebrationVenueSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -516,9 +482,9 @@ export function CelebrationVenueSection({
       ref={sectionRef}
       id="venue"
       aria-label="Engagement Venue - Southern Serenade"
-      className="relative aspect-[9/16] w-full overflow-hidden border-y border-[#C5A059]/30 bg-[#F8F3EA]"
+      className="relative aspect-[9/16] w-full overflow-hidden bg-[#F8F3EA]"
     >
-      {/* Clean base layer: carved sandstone scalloped arch, gold sprigs & teal lily pads (peacock animated separately) */}
+      {/* Clean base layer: carved sandstone scalloped arch, softened to harmonize with #F8F3EA ivory parchment */}
       <Image
         src="/images/venue-arch-no-peacock.jpg"
         alt="Carved sandstone Mughal arch with antique-gold botanical sprigs and teal lotus lily pads"
@@ -526,7 +492,29 @@ export function CelebrationVenueSection({
         unoptimized
         sizes="(max-width: 1024px) 100vw, 480px"
         className="pointer-events-none z-0 select-none object-cover object-center"
+        style={{ filter: "sepia(0.08) brightness(1.03) saturate(0.84)" }}
       />
+
+      {/* Soft top & bottom ivory parchment feather transitions so this section flows seamlessly */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-24"
+        style={{
+          background:
+            "linear-gradient(to bottom, #F8F3EA 0%, rgba(248,243,234,0.65) 38%, rgba(248,243,234,0) 100%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[9] h-20"
+        style={{
+          background:
+            "linear-gradient(to top, #F8F3EA 0%, rgba(248,243,234,0.55) 42%, rgba(248,243,234,0) 100%)",
+        }}
+      />
+
+      {/* Matching ambient crimson watercolor rose petals */}
+      <RosePetals count={6} />
 
       {/* Animated royal peacock (feathers open & close smoothly + gentle head tilt) */}
       <AnimatedPeacock />
@@ -670,38 +658,41 @@ export function CelebrationVenueSection({
         {/* 1. Eyebrow */}
         <motion.p
           variants={itemVariants}
-          className="mb-1 font-[family-name:var(--font-cinzel)] text-[8.5px] font-bold leading-[1.4] tracking-[0.22em] text-[#8B6834] uppercase min-[420px]:text-[9.5px]"
+          className="mb-[3px] font-[family-name:var(--font-devanagari-serif)] text-[12px] font-semibold leading-[1.4] text-[#8B6834]"
+          style={parchmentTextShadow}
         >
-          CELEBRATION VENUE
+          कार्यस्थळ
         </motion.p>
 
         {/* 2. Venue Heading */}
         <motion.h2
           variants={itemVariants}
-          className="mb-1 font-[family-name:var(--font-cinzel)] text-[1.15rem] font-normal leading-[1.18] tracking-[0.04em] text-[#731924] uppercase min-[420px]:text-[1.4rem]"
+          className="mb-[4px] font-[family-name:var(--font-devanagari-display)] text-[1.45rem] font-normal leading-[1.2] text-[#731924] min-[420px]:text-[1.72rem]"
+          style={parchmentTextShadow}
         >
-          SUBHEDAR EMPIRE
+          सुभेदार एम्पायर
         </motion.h2>
 
         {/* 3. Golden Lotus Divider */}
         <motion.div variants={itemVariants} className="mb-2 min-[420px]:mb-2.5">
-          <LotusDivider width={104} />
+          <LotusDivider width={114} />
         </motion.div>
 
         {/* 4. Address Lines */}
         <motion.div
           variants={itemVariants}
           className="mb-4 max-w-[235px] min-[420px]:mb-5"
+          style={parchmentTextShadow}
         >
-          <p className="mb-[2px] font-[family-name:var(--font-cormorant)] text-[12.5px] font-semibold leading-[1.3] text-[#352520] min-[420px]:text-[14px]">
-            Subhedar Empire
+          <p className="mb-[2px] font-[family-name:var(--font-devanagari-serif)] text-[13.5px] font-medium leading-[1.48] text-[#352520] min-[420px]:text-[14.5px]">
+            निमोन उमराणे रोड,
           </p>
-          <p className="font-[family-name:var(--font-cormorant)] text-[12px] font-semibold leading-[1.3] text-[#8B6834] min-[420px]:text-[13.5px]">
-            Manmad
+          <p className="font-[family-name:var(--font-devanagari-serif)] text-[13.5px] font-semibold leading-[1.42] text-[#8B6834] min-[420px]:text-[14.5px]">
+            मनमाड
           </p>
         </motion.div>
 
-        {/* 5. GET DIRECTIONS Pill Button */}
+        {/* 5. Directions Pill Button */}
         <motion.a
           variants={itemVariants}
           href={mapUrl}
@@ -709,9 +700,9 @@ export function CelebrationVenueSection({
           rel="noopener noreferrer"
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.96 }}
-          className="inline-flex items-center justify-center gap-[6px] whitespace-nowrap rounded-[30px] bg-[#731924] px-[20px] py-[8.5px] font-[family-name:var(--font-cinzel)] text-[10px] font-bold leading-[16px] tracking-[0.16em] text-[#FDFBF7] no-underline uppercase transition-transform duration-200 min-[420px]:gap-[8px] min-[420px]:px-[24px] min-[420px]:py-[10.5px] min-[420px]:text-[11px] min-[420px]:tracking-[0.18em]"
+          className="inline-flex items-center justify-center gap-[7px] whitespace-nowrap rounded-full border border-[#C5A059]/45 bg-[#731924] px-[22px] py-[9px] font-[family-name:var(--font-devanagari-serif)] text-[12.5px] font-semibold leading-[18px] text-[#FDFBF7] no-underline transition-colors duration-200 hover:bg-[#5C131C] min-[420px]:px-[26px] min-[420px]:py-[10.5px] min-[420px]:text-[13px]"
           style={{
-            boxShadow: "0 6px 18px rgba(115, 25, 36, 0.28)",
+            boxShadow: "0 8px 20px rgba(115, 25, 36, 0.24)",
           }}
         >
           <svg
@@ -724,7 +715,7 @@ export function CelebrationVenueSection({
           >
             <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
           </svg>
-          GET DIRECTIONS
+          दिशा पहा
         </motion.a>
       </motion.div>
     </section>

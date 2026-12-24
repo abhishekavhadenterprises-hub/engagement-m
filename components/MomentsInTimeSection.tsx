@@ -14,8 +14,7 @@ import { RosePetals } from "./RosePetals";
 import { useCameraParallax } from "./ui/perspective-tunnel-hero";
 
 const COUPLE_PHOTO_SRC = "/images/couple-main.jpg";
-const COUPLE_PHOTO_ALT =
-  "Shweta and Anuj smiling lovingly at each other outdoors";
+const COUPLE_PHOTO_ALT = "चि. अनुज आणि कु. श्वेता यांचे छायाचित्र";
 
 interface RadialTunnelCardData {
   angleCos: number;
@@ -374,21 +373,21 @@ export const MomentsInTimeSection = React.forwardRef<HTMLElement>(
           >
             <motion.p
               variants={itemVariants}
-              className="mb-[3px] font-[family-name:var(--font-cinzel)] text-[11px] font-semibold leading-[1.4] tracking-[0.26em] text-[#8B6834] uppercase"
+              className="mb-[3px] font-[family-name:var(--font-devanagari-serif)] text-[12px] font-semibold leading-[1.4] tracking-[0.02em] text-[#8B6834]"
               style={{ textShadow: "0 1px 10px rgba(248,243,234,0.95)" }}
             >
-              OUR SACRED STORY
+              आमचे गोड क्षण
             </motion.p>
 
             <motion.h2
               variants={itemVariants}
-              className="mb-[4px] font-[family-name:var(--font-cinzel)] font-normal leading-[1.12] tracking-[0.04em] text-[#731924] uppercase"
+              className="mb-[4px] font-[family-name:var(--font-devanagari-display)] font-normal leading-[1.18] tracking-normal text-[#731924]"
               style={{
-                fontSize: "clamp(1.75rem, 4.6vw, 2.2rem)",
+                fontSize: "clamp(1.85rem, 4.8vw, 2.3rem)",
                 textShadow: "0 1px 10px rgba(248,243,234,0.95)",
               }}
             >
-              Moments in Time
+              सुंदर आठवणी
             </motion.h2>
 
             <motion.div
@@ -400,14 +399,13 @@ export const MomentsInTimeSection = React.forwardRef<HTMLElement>(
 
             <motion.p
               variants={itemVariants}
-              className="mx-auto max-w-[330px] font-[family-name:var(--font-cormorant)] italic font-normal leading-[1.4] text-[#352520]"
+              className="mx-auto max-w-[330px] font-[family-name:var(--font-devanagari-serif)] font-normal leading-[1.5] text-[#352520]"
               style={{
-                fontSize: "clamp(13.5px, 3.3vw, 15.5px)",
+                fontSize: "clamp(13.5px, 3.3vw, 15px)",
                 textShadow: "0 1px 8px rgba(248,243,234,0.95)",
               }}
             >
-              A few cherished moments holding a lifetime of sacred devotion and
-              joy.
+              प्रेम, विश्वास आणि आनंदाच्या काही अविस्मरणीय क्षणांची झलक.
             </motion.p>
           </motion.div>
 
@@ -491,9 +489,9 @@ export const MomentsInTimeSection = React.forwardRef<HTMLElement>(
             <motion.div
               aria-hidden="true"
               style={{ opacity: promptOpacity }}
-              className="pointer-events-none relative z-[25] mb-[18px] flex shrink-0 flex-col items-center gap-[4px] font-[family-name:var(--font-cinzel)] text-[9.5px] font-semibold tracking-[0.26em] text-[#8B6834] uppercase"
+              className="pointer-events-none relative z-[25] mb-[18px] flex shrink-0 flex-col items-center gap-[4px] font-[family-name:var(--font-devanagari-serif)] text-[11px] font-semibold text-[#8B6834]"
             >
-              <span>Scroll to Unfold</span>
+              <span>पुढे पहा</span>
               <span className="h-[16px] w-px bg-gradient-to-b from-[#C5A059] to-transparent" />
             </motion.div>
           )}

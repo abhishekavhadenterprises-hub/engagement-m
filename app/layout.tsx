@@ -5,8 +5,10 @@ import {
   Forum,
   Libre_Baskerville,
   Montserrat,
+  Noto_Serif_Devanagari,
   Parisienne,
   Playfair_Display,
+  Tiro_Devanagari_Marathi,
 } from "next/font/google";
 import { AgentationOverlay } from "@/components/AgentationOverlay";
 import "./globals.css";
@@ -54,6 +56,18 @@ const libreBaskerville = Libre_Baskerville({
   weight: ["400", "700"],
 });
 
+const tiroDevanagariMarathi = Tiro_Devanagari_Marathi({
+  variable: "--font-devanagari-display",
+  subsets: ["devanagari", "latin"],
+  weight: ["400"],
+});
+
+const notoSerifDevanagari = Noto_Serif_Devanagari({
+  variable: "--font-devanagari-serif",
+  subsets: ["devanagari", "latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
 function resolveSiteUrl(): string {
   const candidates = [
     process.env.NEXT_PUBLIC_SITE_URL,
@@ -77,9 +91,9 @@ function resolveSiteUrl(): string {
 
 const siteUrl = resolveSiteUrl();
 const isHttps = siteUrl.startsWith("https://");
-const ogTitle = "Shweta & Anuj — Engagement Invitation";
+const ogTitle = "चि. अनुज व कु. श्वेता — साखरपुडा समारंभ";
 const ogDescription =
-  "Join us to celebrate the engagement of Shweta & Anuj on 1 January 2027 at Subhedar Empire, Manmad. Your presence and blessings mean the world to us.";
+  "श्री चक्रधर स्वामी कृपेने चि. अनुज व कु. श्वेता यांचा साखरपुडा समारंभ शुक्रवार दि. ०१/०१/२०२७ रोजी दु. ११:०० वा. सुभेदार एम्पायर, निमोन उमराणे रोड, मनमाड येथे आयोजित केला आहे.";
 const ogImagePath = "/images/og-engagement.jpg";
 
 export const metadata: Metadata = {
@@ -94,7 +108,7 @@ export const metadata: Metadata = {
     description: ogDescription,
     url: "/",
     siteName: "Southern Serenade",
-    locale: "en_IN",
+    locale: "mr_IN",
     type: "website",
     images: [
       {
@@ -103,7 +117,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "Shweta and Anuj smiling warmly at each other outdoors",
+        alt: "चि. अनुज आणि कु. श्वेता यांचे छायाचित्र",
       },
     ],
   },
@@ -114,7 +128,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: ogImagePath,
-        alt: "Shweta and Anuj smiling warmly at each other outdoors",
+        alt: "चि. अनुज आणि कु. श्वेता यांचे छायाचित्र",
       },
     ],
   },
@@ -123,8 +137,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${cinzel.variable} ${forum.variable} ${cormorantGaramond.variable} ${playfairDisplay.variable} ${parisienne.variable} ${montserrat.variable} ${libreBaskerville.variable} h-full antialiased`}
+      lang="mr"
+      className={`${cinzel.variable} ${forum.variable} ${cormorantGaramond.variable} ${playfairDisplay.variable} ${parisienne.variable} ${montserrat.variable} ${libreBaskerville.variable} ${tiroDevanagariMarathi.variable} ${notoSerifDevanagari.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#EBDCB9] text-[#352520] selection:bg-[#731924]/15 selection:text-[#731924]">
         {children}

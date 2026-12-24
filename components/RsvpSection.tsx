@@ -4,6 +4,15 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { CalendarPlus, PenLine } from "lucide-react";
+import { RosePetals } from "./RosePetals";
+import {
+  DamaskParchmentBg,
+  DiamondDivider,
+  GoldTape,
+  LotusDivider,
+  ivoryCardStyle,
+  parchmentTextShadow,
+} from "./InvitationOrnaments";
 
 /**
  * Deterministic short keepsake code derived from the guest's name.
@@ -25,16 +34,16 @@ function downloadEngagementCalendar(guestName: string) {
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Southern Serenade//Engagement Invitation//EN",
+    "PRODID:-//Avhad Enterprises//Engagement Invitation//MR",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
-    "UID:southern-serenade-20270101@engagement.local",
-    "DTSTAMP:20261222T000000Z",
+    "UID:anuj-shweta-20270101@engagement.local",
+    "DTSTAMP:20261224T000000Z",
     "DTSTART:20270101T053000Z",
     "DTEND:20270101T093000Z",
-    "SUMMARY:Engagement Ceremony — Shweta & Anuj",
-    "LOCATION:Subhedar Empire, Manmad",
-    `DESCRIPTION:Reserved for ${guestName}. We look forward to celebrating our engagement with you.`,
+    "SUMMARY:साखरपुडा समारंभ — चि. अनुज व कु. श्वेता",
+    "LOCATION:सुभेदार एम्पायर, निमोन उमराणे रोड, मनमाड",
+    `DESCRIPTION:${guestName} यांच्यासाठी सस्नेह निमंत्रण. श्री चक्रधर स्वामी कृपेने शुक्रवार दि. ०१/०१/२०२७ रोजी दु. ११:०० वा. निमंत्रक: समस्त आव्हाड परिवार.`,
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");
@@ -43,7 +52,7 @@ function downloadEngagementCalendar(guestName: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "shweta-anuj-engagement.ics";
+  link.download = "anuj-shweta-engagement.ics";
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -51,226 +60,43 @@ function downloadEngagementCalendar(guestName: string) {
 }
 
 /**
- * Delicate embossed baroque gold crest accent echoing the Pinterest pin's
- * top & bottom inner filigree borders.
+ * Serene hand-painted watercolor wedding rings & floral bouquet header matching
+ * the exact Moments in Time stationery aesthetic and calm breathing motion.
  */
-function FiligreeCrest({ flip = false }: { flip?: boolean }) {
+function WatercolorRingsHeader({ isOpen }: { isOpen: boolean }) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 180 24"
-      fill="none"
-      className="mx-auto h-[18px] w-[148px] select-none opacity-85"
-      style={{ transform: flip ? "scaleY(-1)" : undefined }}
-    >
-      <path
-        d="M8 14 Q42 14, 62 7 Q78 2, 90 12 Q102 2, 118 7 Q138 14, 172 14"
-        stroke="#C5A059"
-        strokeWidth="1"
-        strokeLinecap="round"
-      />
-      <path
-        d="M44 18 Q68 18, 90 6 Q112 18, 136 18"
-        stroke="#D7AE63"
-        strokeWidth="0.7"
-        strokeOpacity="0.65"
-      />
-      <path
-        d="M90 2 C93 6, 94 10, 90 15 C86 10, 87 6, 90 2 Z"
-        fill="#D7AE63"
-      />
-      <circle cx="90" cy="18" r="1.8" fill="#C5A059" />
-      <circle cx="62" cy="11" r="1.2" fill="#E3B96A" />
-      <circle cx="118" cy="11" r="1.2" fill="#E3B96A" />
-    </svg>
-  );
-}
-
-/**
- * Photorealistic warm sunlit white dove continuously flying and flapping
- * strictly inside the full-width pearl & diamond wedding rings banner area
- * (never leaving this section of the RSVP card).
- */
-function DoveLandingOnRings({ isOpen }: { isOpen: boolean }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none relative -mx-5 mb-2 w-[calc(100%+40px)] select-none overflow-hidden sm:-mx-7 sm:w-[calc(100%+56px)]"
-      style={{ aspectRatio: "736 / 470" }}
-    >
-      {/* 1. Base layer: FULL-WIDTH pearl & diamond golden wedding rings (flush to top, trims only the 22px empty PNG margin) */}
+    <div className="pointer-events-none relative mx-auto mb-1 w-full select-none pt-5">
       <motion.div
-        initial={{ opacity: 0, y: 10, scale: 0.98 }}
+        initial={{ opacity: 0, y: 8, scale: 0.96 }}
         animate={
           isOpen
             ? { opacity: 1, y: 0, scale: 1 }
-            : { opacity: 0, y: 10, scale: 0.98 }
+            : { opacity: 0, y: 8, scale: 0.96 }
         }
-        transition={{ duration: 0.85, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute bottom-0 left-0 right-0 z-[2]"
-        style={{ aspectRatio: "736 / 594" }}
+        transition={{ duration: 0.95, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        className="relative mx-auto w-full"
       >
-        <Image
-          src="/images/rsvp-rings-pearl.png"
-          alt="Gold diamond and pearl wedding rings with white lilies and pearls"
-          fill
-          unoptimized
-          sizes="(max-width: 640px) 100vw, 480px"
-          className="object-contain object-bottom mix-blend-multiply"
-          style={{
-            filter: "contrast(1.03) saturate(1.04)",
-          }}
-        />
-      </motion.div>
-
-      {/* 2. Soft moving shadow tracking beneath the flying dove across the rings */}
-      <motion.div
-        initial={{ opacity: 0, left: "8%", top: "48%" }}
-        animate={
-          isOpen
-            ? {
-                left: ["2%", "26%", "52%", "76%", "96%"],
-                top: ["44%", "50%", "52%", "48%", "44%"],
-                opacity: [0, 0.22, 0.32, 0.22, 0],
-                scale: [0.85, 1.05, 1.15, 1.0, 0.85],
-              }
-            : { opacity: 0 }
-        }
-        transition={{
-          duration: 6.4,
-          delay: 0.35,
-          repeat: Infinity,
-          ease: "easeInOut",
-          times: [0, 0.25, 0.5, 0.78, 1],
-        }}
-        className="absolute z-[3] h-[14px] w-[48px] -translate-x-1/2 rounded-full blur-[5px]"
-        style={{
-          background:
-            "radial-gradient(ellipse, rgba(64,34,12,0.44) 0%, rgba(64,34,12,0.12) 58%, transparent 80%)",
-        }}
-      />
-
-      {/* 3. Photorealistic sunlit white dove flying smoothly inside this banner only */}
-      <motion.div
-        initial={{ left: "-24%", top: "6%", opacity: 0, rotate: -10, scale: 0.88 }}
-        animate={
-          isOpen
-            ? {
-                left: ["-24%", "10%", "34%", "60%", "96%"],
-                top: ["6%", "12%", "6%", "11%", "4%"],
-                rotate: [-10, -4, 2, -3, -8],
-                scale: [0.84, 0.96, 1.0, 0.94, 0.84],
-                opacity: [0, 1, 1, 1, 0],
-              }
-            : { left: "-24%", top: "6%", opacity: 0 }
-        }
-        transition={{
-          duration: 6.4,
-          delay: 0.35,
-          repeat: Infinity,
-          ease: "easeInOut",
-          times: [0, 0.22, 0.5, 0.78, 1],
-        }}
-        className="absolute z-[4] w-[36%]"
-        style={{
-          aspectRatio: "630 / 660",
-          filter:
-            "brightness(1.02) contrast(1.04) sepia(0.06) saturate(1.08) drop-shadow(0 6px 12px rgba(72,40,20,0.18))",
-        }}
-      >
-        {/* Gentle aerodynamic lift/bob synced to rhythmic wingbeats */}
+        {/* Subtle slow breathing motion matching Countdown & Footer florals */}
         <motion.div
-          animate={
-            isOpen
-              ? {
-                  y: [0, -5, 1, -4, 0],
-                  rotate: [0, -1.8, 1.2, -1.5, 0],
-                }
-              : { y: 0, rotate: 0 }
-          }
-          transition={{
-            duration: 1.0,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="relative h-full w-full"
+          animate={isOpen ? { scale: [1, 1.024, 1], y: [0, -2, 0] } : undefined}
+          transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+          className="relative aspect-[16/9] w-full"
         >
-          {/* Rear Right Wing (z-1): steady rhythmic flight flap behind shoulder */}
-          <motion.div
-            className="absolute inset-0 z-[1] will-change-transform"
-            style={{ transformOrigin: "67% 41%" }}
-            animate={
-              isOpen
-                ? {
-                    rotate: [-6, -24, 10, -6],
-                    scaleY: [1, 0.56, 1.06, 1],
-                    skewX: [0, 5, -3, 0],
-                  }
-                : { rotate: 0, scaleY: 1, skewX: 0 }
-            }
-            transition={{
-              duration: 1.0,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          >
-            <Image
-              src="/images/rsvp-real-dove-wing-right.png"
-              alt=""
-              fill
-              unoptimized
-              sizes="180px"
-              className="object-contain object-top"
-            />
-          </motion.div>
+          <Image
+            src="/images/theme-rsvp-rings.jpg"
+            alt="Watercolor intertwined antique-gold wedding rings nestled in blush lilies, pale hibiscus, peach orchids, and sage leaves"
+            fill
+            unoptimized
+            sizes="(max-width: 640px) 92vw, 400px"
+            className="object-contain object-center mix-blend-multiply"
+          />
 
-          {/* Photorealistic Dove Body, Head, Tail & Claws (z-2) */}
-          <div className="absolute inset-0 z-[2]">
-            <Image
-              src="/images/rsvp-real-dove-body.png"
-              alt="Sunlit white dove flying smoothly over diamond and pearl wedding rings"
-              fill
-              unoptimized
-              sizes="180px"
-              className="object-contain object-top"
-            />
-          </div>
-
-          {/* Front Left Wing (z-3): powerful steady foreground wingbeat */}
-          <motion.div
-            className="absolute inset-0 z-[3] will-change-transform"
-            style={{ transformOrigin: "54% 48%" }}
-            animate={
-              isOpen
-                ? {
-                    rotate: [4, 26, -10, 4],
-                    scaleY: [1, 0.44, 1.08, 1],
-                    skewX: [0, -6, 3, 0],
-                  }
-                : { rotate: 0, scaleY: 1, skewX: 0 }
-            }
-            transition={{
-              duration: 1.0,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          >
-            <Image
-              src="/images/rsvp-real-dove-wing-left.png"
-              alt=""
-              fill
-              unoptimized
-              sizes="180px"
-              className="object-contain object-top"
-            />
-          </motion.div>
-
-          {/* Delicate warm golden sunlight motes trailing the wings */}
+          {/* Gentle warm gold stardust glints around the hand-painted rings */}
           {isOpen &&
             [
-              { left: "22%", top: "24%", delay: 0.2, size: 7 },
-              { left: "44%", top: "36%", delay: 0.7, size: 6 },
-              { left: "72%", top: "22%", delay: 1.2, size: 7 },
+              { left: "35%", top: "24%", delay: 0.2, duration: 3.1, size: 9 },
+              { left: "63%", top: "22%", delay: 1.0, duration: 3.4, size: 8 },
+              { left: "49%", top: "14%", delay: 1.6, duration: 2.9, size: 10 },
             ].map((sp, i) => (
               <motion.span
                 key={i}
@@ -278,22 +104,20 @@ function DoveLandingOnRings({ isOpen }: { isOpen: boolean }) {
                   position: "absolute",
                   left: sp.left,
                   top: sp.top,
-                  zIndex: 5,
                   fontSize: sp.size,
-                  color: "#F3DCA2",
-                  textShadow: "0 0 8px rgba(215, 174, 99, 0.9)",
+                  color: "#DFBA62",
+                  textShadow: "0 0 8px rgba(235, 196, 114, 0.78)",
+                  lineHeight: 1,
                 }}
                 animate={{
-                  opacity: [0, 0.85, 0],
-                  scale: [0.5, 1.2, 0.6],
-                  y: [0, -6, -11],
+                  opacity: [0.15, 0.85, 0.15],
+                  scale: [0.7, 1.2, 0.7],
                 }}
                 transition={{
-                  duration: 1.8,
+                  duration: sp.duration,
                   delay: sp.delay,
                   repeat: Infinity,
-                  repeatDelay: 0.5,
-                  ease: "easeOut",
+                  ease: "easeInOut",
                 }}
               >
                 ✦
@@ -556,7 +380,7 @@ export function RsvpSection() {
     e.preventDefault();
     const trimmed = guestName.trim();
     if (!trimmed) {
-      setError("Please enter your full name.");
+      setError("कृपया आपले पूर्ण नाव लिहा.");
       return;
     }
     setError("");
@@ -568,18 +392,14 @@ export function RsvpSection() {
   };
 
   return (
-    <div className="relative w-full overflow-hidden bg-[#ECD7D2]">
-      {/* Soft blush cardstock backdrop echoing the opened Pinterest frame */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 90% 70% at 50% 42%, #F6E9E5 0%, #EBCFC9 60%, #DFBAB4 100%)",
-        }}
-      />
+    <div className="relative w-full overflow-hidden bg-[#F8F3EA]">
+      {/* Unified warm ivory damask parchment matching Moments in Time */}
+      <DamaskParchmentBg position="center" opacity={0.95} withTopFade withBottomFade />
 
-      {/* Ambient twinkling champagne dust sparkles */}
+      {/* Subtle matching watercolor rose petals drifting softly */}
+      <RosePetals count={6} />
+
+      {/* Ambient twinkling warm gold dust sparkles */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[2] overflow-hidden"
@@ -592,13 +412,13 @@ export function RsvpSection() {
               left: s.left,
               top: s.top,
               fontSize: s.size,
-              color: "#FFF4D9",
-              textShadow: "0 0 10px rgba(235, 196, 114, 0.9)",
+              color: "#DFBA62",
+              textShadow: "0 0 8px rgba(235, 196, 114, 0.78)",
               lineHeight: 1,
             }}
             animate={{
-              opacity: [0.15, 0.95, 0.15],
-              scale: [0.7, 1.25, 0.7],
+              opacity: [0.15, 0.85, 0.15],
+              scale: [0.7, 1.2, 0.7],
             }}
             transition={{
               duration: s.duration,
@@ -616,14 +436,28 @@ export function RsvpSection() {
         ref={sectionRef}
         id="rsvp"
         aria-label="RSVP - Southern Serenade"
-        className="relative z-10 flex min-h-[100svh] w-full select-none flex-col items-center justify-center overflow-hidden px-3 py-5 sm:px-5 sm:py-6"
+        className="relative z-10 flex min-h-[100svh] w-full select-none flex-col items-center justify-center overflow-hidden px-4 py-10 sm:px-5 sm:py-12"
       >
         {/* 3D Perspective Stage holding both the inner RSVP card and the parting swan gatefold */}
         <div
           className="relative mx-auto w-full max-w-[440px]"
           style={{ perspective: "1300px" }}
         >
-          {/* Inner Blush & Ivory RSVP Card (clean full view once swan doors disappear) */}
+          {/* Decorative antique-gold washi tape strips echoing the Moments in Time Polaroid */}
+          <GoldTape
+            width={68}
+            height={20}
+            rotate={-4}
+            style={{ top: -10, left: 26, zIndex: 35 }}
+          />
+          <GoldTape
+            width={68}
+            height={20}
+            rotate={3.5}
+            style={{ bottom: -10, right: 28, zIndex: 35 }}
+          />
+
+          {/* Inner Warm Ivory RSVP Card matching Moments in Time surface (#FAF6EF) */}
           <motion.div
             animate={{
               opacity: isGateOpen ? 1 : 0.15,
@@ -634,12 +468,13 @@ export function RsvpSection() {
               delay: isGateOpen ? 0.35 : 0,
               ease: [0.42, 0, 0.28, 1],
             }}
-            className="relative z-20 overflow-hidden rounded-[28px] border border-[#C5A059]/65 bg-[#FCF5F1] px-5 pb-5 pt-0 shadow-[0_22px_54px_rgba(115,25,36,0.16)] sm:px-7 sm:pb-6 sm:pt-0"
+            className="relative z-20 overflow-hidden px-5 pb-5 pt-0 sm:px-7 sm:pb-6 sm:pt-0"
+            style={ivoryCardStyle}
           >
-            {/* Inner gilded hairline frame + corner pearl beads echoing Stage 5 */}
+            {/* Inner gilded hairline frame + corner dots */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-2.5 z-[25] rounded-[22px] border border-[#D7AE63]/45"
+              className="pointer-events-none absolute inset-2.5 z-[25] rounded-[12px] border border-[#C5A059]/35"
             />
             {[
               "top-2 left-2",
@@ -650,42 +485,45 @@ export function RsvpSection() {
               <span
                 key={pos}
                 aria-hidden="true"
-                className={`pointer-events-none absolute z-[25] ${pos} h-2 w-2 rounded-full border border-[#C5A059]/70 bg-[#FFF9F2] shadow-sm`}
+                className={`pointer-events-none absolute z-[25] ${pos} h-1.5 w-1.5 rounded-full border border-[#C5A059]/75 bg-[#FAF6EF]`}
               />
             ))}
 
-            {/* Animated Dove Flying In over Full-Bleed Golden Rings */}
+            {/* Watercolor Intertwined Gold Rings & Floral Header */}
             <div className="relative z-10">
-              <DoveLandingOnRings isOpen={isGateOpen} />
+              <WatercolorRingsHeader isOpen={isGateOpen} />
             </div>
 
-            {/* Top Filigree Crest */}
-            <div className="relative z-10 mb-1">
-              <FiligreeCrest />
-            </div>
-
-            {/* Header Block */}
+            {/* Header Block matching Moments in Time typography */}
             <div className="relative z-10 mb-3.5 text-center">
-              <p className="mb-1 font-[family-name:var(--font-cinzel)] text-[10px] font-bold tracking-[0.26em] text-[#8B6834] uppercase">
-                SAVE THE DATE
+              <p
+                className="mb-[4px] font-[family-name:var(--font-devanagari-serif)] text-[12px] font-semibold text-[#8B6834]"
+                style={parchmentTextShadow}
+              >
+                निमंत्रणाचा प्रतिसाद
               </p>
 
-              <h2 className="mb-1 font-[family-name:var(--font-cinzel)] text-[19px] font-bold leading-snug tracking-wider text-[#731924] uppercase sm:text-[22px]">
-                WE&apos;D LOVE TO CELEBRATE WITH YOU
+              <h2
+                className="mb-[4px] font-[family-name:var(--font-devanagari-display)] font-normal leading-[1.2] text-[#731924]"
+                style={{
+                  fontSize: "clamp(1.5rem, 4.2vw, 1.85rem)",
+                  ...parchmentTextShadow,
+                }}
+              >
+                आपली उपस्थिती कळवा
               </h2>
 
-              <p className="mx-auto mb-2 max-w-xs font-[family-name:var(--font-cormorant)] text-[12.5px] leading-snug text-[#5E4229]/90 sm:max-w-sm">
-                Please let us know if you will be able to join our engagement celebration.
-              </p>
-
-              <div
-                aria-hidden="true"
-                className="flex items-center justify-center gap-3 opacity-70"
-              >
-                <div className="h-[1px] w-12 bg-[#C5A059]/45" />
-                <span className="text-xs text-[#731924]">♥</span>
-                <div className="h-[1px] w-12 bg-[#C5A059]/45" />
+              <div className="mb-2">
+                <LotusDivider width={120} />
               </div>
+
+              <p
+                className="mx-auto max-w-[300px] font-[family-name:var(--font-devanagari-serif)] text-[13.5px] leading-[1.52] text-[#352520]"
+                style={parchmentTextShadow}
+              >
+                साखरपुडा समारंभास आपली उपस्थिती निश्चित करण्यासाठी कृपया नोंद
+                करा.
+              </p>
             </div>
 
             <div className="relative z-10">
@@ -709,9 +547,9 @@ export function RsvpSection() {
                     <div className="space-y-1">
                       <label
                         htmlFor="rsvp-full-name"
-                        className="block font-[family-name:var(--font-cinzel)] text-[10.5px] font-bold tracking-wider text-[#731924] uppercase"
+                        className="block font-[family-name:var(--font-devanagari-serif)] text-[12px] font-semibold text-[#8B6834]"
                       >
-                        YOUR FULL NAME <span className="text-rose-400">*</span>
+                        आपले पूर्ण नाव <span className="text-[#731924]">*</span>
                       </label>
                       <input
                         id="rsvp-full-name"
@@ -719,42 +557,40 @@ export function RsvpSection() {
                         required
                         value={guestName}
                         onChange={(e) => setGuestName(e.target.value)}
-                        placeholder="Enter your name"
-                        className="w-full rounded-xl border border-[#C5A059]/50 bg-[#FFFDFB] px-3.5 py-2.5 font-[family-name:var(--font-cormorant)] text-sm font-medium text-[#731924] transition-all outline-none placeholder:text-[#731924]/40 focus:border-[#731924]"
+                        placeholder="आपले नाव येथे लिहा"
+                        className="w-full rounded-[12px] border border-[#C5A059]/50 bg-[#FFFDFB] px-3.5 py-2.5 font-[family-name:var(--font-devanagari-serif)] text-[14px] text-[#352520] transition-all outline-none placeholder:text-[#8B6834]/55 focus:border-[#731924]"
                       />
                     </div>
 
                     {/* Attendance Toggle */}
                     <div className="space-y-1">
-                      <p className="block font-[family-name:var(--font-cinzel)] text-[10.5px] font-bold tracking-wider text-[#731924] uppercase">
-                        WILL YOU BE ATTENDING?{" "}
-                        <span className="text-rose-400">*</span>
+                      <p className="block font-[family-name:var(--font-devanagari-serif)] text-[12px] font-semibold text-[#8B6834]">
+                        आपण उपस्थित राहणार आहात का?{" "}
+                        <span className="text-[#731924]">*</span>
                       </p>
                       <div className="grid grid-cols-2 gap-2.5">
                         <button
                           type="button"
                           onClick={() => setAttendance("yes")}
-                          className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-2xl border px-3 py-2.5 font-[family-name:var(--font-cinzel)] text-[10px] font-bold tracking-wider uppercase transition-all sm:text-[10.5px] ${
+                          className={`flex min-h-[48px] cursor-pointer items-center justify-center rounded-[12px] border px-2.5 py-2 text-center font-[family-name:var(--font-devanagari-serif)] text-[11.5px] font-semibold leading-[1.35] transition-all ${
                             attendance === "yes"
-                              ? "border-[#731924] bg-[#731924] text-white"
-                              : "border-[#C5A059]/45 bg-[#F5E7E3] text-[#731924]/90 hover:border-[#731924]"
+                              ? "border-[#731924] bg-[#731924] text-[#FDFBF7] shadow-[0_6px_14px_rgba(115,25,36,0.2)]"
+                              : "border-[#C5A059]/50 bg-[#F3EAE0] text-[#731924] hover:border-[#731924]"
                           }`}
                         >
-                          <span aria-hidden="true">✦</span>
-                          <span>JOYFULLY ACCEPT</span>
+                          <span>✦ आनंदाने उपस्थित</span>
                         </button>
 
                         <button
                           type="button"
                           onClick={() => setAttendance("no")}
-                          className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-2xl border px-3 py-2.5 font-[family-name:var(--font-cinzel)] text-[10px] font-bold tracking-wider uppercase transition-all sm:text-[10.5px] ${
+                          className={`flex min-h-[48px] cursor-pointer items-center justify-center rounded-[12px] border px-2.5 py-2 text-center font-[family-name:var(--font-devanagari-serif)] text-[11.5px] font-semibold leading-[1.35] transition-all ${
                             attendance === "no"
-                              ? "border-[#731924] bg-[#731924] text-white"
-                              : "border-[#C5A059]/45 bg-[#F5E7E3] text-[#731924]/90 hover:border-[#731924]"
+                              ? "border-[#731924] bg-[#731924] text-[#FDFBF7] shadow-[0_6px_14px_rgba(115,25,36,0.2)]"
+                              : "border-[#C5A059]/50 bg-[#F3EAE0] text-[#731924] hover:border-[#731924]"
                           }`}
                         >
-                          <span aria-hidden="true">—</span>
-                          <span>REGRETFULLY DECLINE</span>
+                          <span>येऊ शकणार नाही</span>
                         </button>
                       </div>
                     </div>
@@ -763,17 +599,17 @@ export function RsvpSection() {
                     <div className="space-y-1">
                       <label
                         htmlFor="rsvp-note"
-                        className="block font-[family-name:var(--font-cinzel)] text-[10.5px] font-bold tracking-wider text-[#731924] uppercase"
+                        className="block font-[family-name:var(--font-devanagari-serif)] text-[12px] font-semibold text-[#8B6834]"
                       >
-                        LEAVE A WISH OR NOTE (OPTIONAL)
+                        शुभेच्छा किंवा संदेश (ऐच्छिक)
                       </label>
                       <textarea
                         id="rsvp-note"
                         rows={2}
                         value={note}
                         onChange={(e) => setNote(e.target.value)}
-                        placeholder="Share a warm wish or blessing..."
-                        className="w-full resize-none rounded-2xl border border-[#C5A059]/50 bg-[#FFFDFB] px-3.5 py-2.5 font-[family-name:var(--font-cormorant)] text-sm font-medium text-[#731924] transition-all outline-none placeholder:text-[#731924]/40 focus:border-[#731924]"
+                        placeholder="आपल्या शुभेच्छा व आशीर्वाद येथे लिहा..."
+                        className="w-full resize-none rounded-[12px] border border-[#C5A059]/50 bg-[#FFFDFB] px-3.5 py-2.5 font-[family-name:var(--font-devanagari-serif)] text-[14px] text-[#352520] transition-all outline-none placeholder:text-[#8B6834]/55 focus:border-[#731924]"
                       />
                     </div>
 
@@ -781,11 +617,11 @@ export function RsvpSection() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#731924] py-3.5 font-[family-name:var(--font-cinzel)] text-xs font-bold tracking-wider text-[#FDFBF7] uppercase shadow-md transition-all duration-150 hover:scale-[1.01] hover:bg-[#5C131C] active:scale-[0.99] sm:text-sm ${
+                      className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#C5A059]/45 bg-[#731924] py-3 font-[family-name:var(--font-devanagari-serif)] text-[13.5px] font-semibold text-[#FDFBF7] shadow-[0_8px_20px_rgba(115,25,36,0.24)] transition-all duration-150 hover:scale-[1.01] hover:bg-[#5C131C] active:scale-[0.99] ${
                         submitting ? "cursor-not-allowed opacity-70" : ""
                       }`}
                     >
-                      {submitting ? "SUBMITTING RSVP..." : "SUBMIT RSVP →"}
+                      {submitting ? "नोंद होत आहे..." : "प्रतिसाद नोंदवा →"}
                     </button>
                   </motion.form>
                 ) : (
@@ -795,7 +631,7 @@ export function RsvpSection() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                    className="relative overflow-hidden rounded-[22px] border border-[#C5A059]/45 bg-[#FDF9F4] px-5 py-6 text-center shadow-[inset_0_0_28px_rgba(197,160,89,0.12)]"
+                    className="relative overflow-hidden rounded-[16px] border border-[#C5A059]/45 bg-[#F8F3EA] px-5 py-6 text-center shadow-[inset_0_0_28px_rgba(197,160,89,0.12)]"
                   >
                     <CornerBracket position="tl" />
                     <CornerBracket position="tr" />
@@ -804,64 +640,59 @@ export function RsvpSection() {
 
                     <WaxSealStamp isAttending={attendance === "yes"} />
 
-                    <p className="mt-3.5 font-[family-name:var(--font-cinzel)] text-[10px] font-bold tracking-[0.28em] text-[#8B6834] uppercase">
+                    <p className="mt-3.5 font-[family-name:var(--font-devanagari-serif)] text-[12px] font-semibold text-[#8B6834]">
                       {attendance === "yes"
-                        ? "SEALED WITH GRATITUDE"
-                        : "RECEIVED WITH WARMTH"}
+                        ? "मनापासून धन्यवाद"
+                        : "सदिच्छांबद्दल धन्यवाद"}
                     </p>
 
-                    <h3 className="mt-1.5 font-[family-name:var(--font-cormorant)] text-[28px] italic font-semibold leading-tight text-[#731924]">
+                    <h3 className="mt-1.5 font-[family-name:var(--font-devanagari-display)] text-[26px] font-normal leading-tight text-[#731924]">
                       {attendance === "yes"
-                        ? "Your Seat is Reserved"
-                        : "Warmly Remembered"}
+                        ? "आपले स्थान राखीव आहे"
+                        : "आपल्या शुभेच्छा पोहोचल्या"}
                     </h3>
 
-                    <p className="mx-auto mt-1.5 max-w-[290px] font-[family-name:var(--font-cormorant)] text-[14.5px] leading-relaxed text-[#352520]/85">
+                    <p className="mx-auto mt-1.5 max-w-[290px] font-[family-name:var(--font-devanagari-serif)] text-[13.5px] leading-relaxed text-[#352520]/85">
                       {attendance === "yes"
-                        ? "We are deeply honored to share the blessings and joy of our engagement with you."
-                        : "Thank you for sending word. Your blessings remain close to our hearts on this special day."}
+                        ? "साखरपुडा समारंभास आपली सस्नेह उपस्थिती आम्हाला अत्यंत आनंददायी ठरेल."
+                        : "आपण कळवल्याबद्दल आभार. आपल्या शुभेच्छा व आशीर्वाद सदैव आमच्या सोबत आहेत."}
                     </p>
 
-                    <div
-                      aria-hidden="true"
-                      className="mx-auto my-3.5 flex w-full max-w-[210px] items-center gap-2.5"
-                    >
-                      <span className="h-[0.75px] flex-1 bg-[#C5A059]/45" />
-                      <span className="text-[7px] text-[#C5A059]">◆</span>
-                      <span className="h-[0.75px] flex-1 bg-[#C5A059]/45" />
+                    <div className="my-3">
+                      <DiamondDivider width={190} />
                     </div>
 
                     <div className="mx-auto max-w-[300px] space-y-2 text-left">
                       <div className="flex items-baseline justify-between border-b border-[#C5A059]/25 pb-2">
-                        <span className="font-[family-name:var(--font-cinzel)] text-[9.5px] font-bold tracking-[0.2em] text-[#8B6834] uppercase">
-                          Honored Guest
+                        <span className="font-[family-name:var(--font-devanagari-serif)] text-[12px] font-semibold text-[#8B6834]">
+                          सन्माननीय अतिथी
                         </span>
-                        <span className="font-[family-name:var(--font-cormorant)] text-[18px] italic font-semibold text-[#731924]">
+                        <span className="font-[family-name:var(--font-devanagari-serif)] text-[15.5px] font-semibold text-[#731924]">
                           {guestName.trim()}
                         </span>
                       </div>
 
                       {attendance === "yes" && (
                         <div className="flex items-baseline justify-between border-b border-[#C5A059]/25 pb-2">
-                          <span className="font-[family-name:var(--font-cinzel)] text-[9.5px] font-bold tracking-[0.2em] text-[#8B6834] uppercase">
-                            Engagement Date
+                          <span className="font-[family-name:var(--font-devanagari-serif)] text-[12px] font-semibold text-[#8B6834]">
+                            शुभमुहूर्त
                           </span>
-                          <span className="font-[family-name:var(--font-cinzel)] text-[10.5px] font-semibold tracking-[0.12em] text-[#731924] uppercase">
-                            1 JAN 2027 · 11:00 AM
+                          <span className="font-[family-name:var(--font-devanagari-serif)] text-[12.5px] font-semibold text-[#731924]">
+                            ०१/०१/२०२७ · दु. ११:०० वा.
                           </span>
                         </div>
                       )}
 
                       {note.trim() && (
                         <div className="pt-0.5 text-center">
-                          <p className="font-[family-name:var(--font-cormorant)] text-[14px] italic leading-relaxed text-[#352520]/80">
+                          <p className="font-[family-name:var(--font-devanagari-serif)] text-[13.5px] leading-relaxed text-[#352520]/85">
                             &ldquo;{note.trim()}&rdquo;
                           </p>
                         </div>
                       )}
                     </div>
 
-                    <p className="mt-3.5 font-[family-name:var(--font-cinzel)] text-[9px] font-medium tracking-[0.26em] text-[#8B6834]/75 uppercase">
+                    <p className="mt-3.5 font-[family-name:var(--font-cinzel)] text-[9px] font-medium tracking-[0.22em] text-[#8B6834]/75 uppercase">
                       REF {keepsakeCode}
                     </p>
 
@@ -872,20 +703,20 @@ export function RsvpSection() {
                           onClick={() =>
                             downloadEngagementCalendar(guestName.trim())
                           }
-                          className="inline-flex w-full max-w-[240px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#731924] px-5 py-2.5 font-[family-name:var(--font-cinzel)] text-[10.5px] font-bold tracking-[0.18em] text-[#FDFBF7] uppercase shadow-[0_6px_16px_rgba(115,25,36,0.22)] transition hover:bg-[#5C131C]"
+                          className="inline-flex w-full max-w-[240px] cursor-pointer items-center justify-center gap-2 rounded-full bg-[#731924] px-5 py-2.5 font-[family-name:var(--font-devanagari-serif)] text-[12.5px] font-semibold text-[#FDFBF7] shadow-[0_6px_16px_rgba(115,25,36,0.22)] transition hover:bg-[#5C131C]"
                         >
                           <CalendarPlus className="h-3.5 w-3.5" />
-                          Save to Calendar
+                          कॅलेंडरमध्ये जतन करा
                         </button>
                       )}
 
                       <button
                         type="button"
                         onClick={() => setSubmitted(false)}
-                        className="inline-flex cursor-pointer items-center gap-1.5 px-3 py-1 font-[family-name:var(--font-cinzel)] text-[10px] font-semibold tracking-[0.18em] text-[#8B6834] uppercase transition hover:text-[#731924]"
+                        className="inline-flex cursor-pointer items-center gap-1.5 px-3 py-1 font-[family-name:var(--font-devanagari-serif)] text-[12px] font-semibold text-[#8B6834] transition hover:text-[#731924]"
                       >
                         <PenLine className="h-3 w-3" />
-                        Edit Response
+                        प्रतिसाद बदला
                       </button>
                     </div>
                   </motion.div>
@@ -893,9 +724,9 @@ export function RsvpSection() {
               </AnimatePresence>
             </div>
 
-            {/* Bottom Filigree Crest */}
-            <div className="relative z-10 mt-3">
-              <FiligreeCrest flip />
+            {/* Bottom Diamond Divider matching Moments in Time */}
+            <div className="relative z-10 mt-4">
+              <DiamondDivider width={148} />
             </div>
           </motion.div>
 
@@ -906,14 +737,15 @@ export function RsvpSection() {
               leaving the clean blush RSVP card completely unobstructed.
               ════════════════════════════════════════════════════════════════ */}
           <div
-            className={`absolute inset-0 z-30 overflow-hidden rounded-[28px] ${
+            className={`absolute inset-0 z-30 overflow-hidden rounded-[18px] ${
               isGateOpen ? "pointer-events-none" : "cursor-pointer"
             }`}
             style={{
               perspective: "1400px",
               boxShadow: isGateOpen
                 ? "none"
-                : "0 24px 60px rgba(115, 25, 36, 0.22)",
+                : "0 24px 56px rgba(115, 25, 36, 0.16)",
+              border: isGateOpen ? "none" : "1.5px solid rgba(197, 160, 89, 0.55)",
             }}
             onClick={!isGateOpen ? handleOpenGate : undefined}
             role={!isGateOpen ? "button" : undefined}
@@ -960,6 +792,9 @@ export function RsvpSection() {
                 unoptimized
                 sizes="(max-width: 1024px) 100vw, 440px"
                 className="select-none object-cover object-center"
+                style={{
+                  filter: "sepia(0.18) saturate(0.58) brightness(1.06) contrast(0.96)",
+                }}
               />
               <div
                 className="absolute inset-y-0 left-1/2 w-[10px] -translate-x-full"
@@ -1000,6 +835,9 @@ export function RsvpSection() {
                 unoptimized
                 sizes="(max-width: 1024px) 100vw, 440px"
                 className="select-none object-cover object-center"
+                style={{
+                  filter: "sepia(0.18) saturate(0.58) brightness(1.06) contrast(0.96)",
+                }}
               />
               <div
                 className="absolute inset-y-0 left-1/2 w-[10px]"
@@ -1076,9 +914,9 @@ export function RsvpSection() {
                   <motion.span
                     animate={{ opacity: [0.78, 1, 0.78], y: [0, -2, 0] }}
                     transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute top-[122px] whitespace-nowrap rounded-full border border-[#C5A059]/65 bg-[#FCF5F1]/90 px-3 py-1 font-[family-name:var(--font-cinzel)] text-[9.5px] font-bold tracking-[0.2em] text-[#731924] uppercase shadow-sm"
+                    className="absolute top-[122px] whitespace-nowrap rounded-full border border-[#C5A059]/65 bg-[#FCF5F1]/90 px-3.5 py-1 font-[family-name:var(--font-devanagari-serif)] text-[11.5px] font-semibold text-[#731924] shadow-sm"
                   >
-                    Tap to RSVP
+                    उघडण्यासाठी स्पर्श करा
                   </motion.span>
                 </motion.div>
               )}
