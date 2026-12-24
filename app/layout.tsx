@@ -103,7 +103,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: "image/jpeg",
-        alt: "Shweta and Anuj smiling together beneath marigold garlands",
+        alt: "Shweta and Anuj smiling warmly at each other outdoors",
       },
     ],
   },
@@ -114,7 +114,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: ogImagePath,
-        alt: "Shweta and Anuj smiling together beneath marigold garlands",
+        alt: "Shweta and Anuj smiling warmly at each other outdoors",
       },
     ],
   },

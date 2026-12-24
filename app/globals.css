@@ -125,9 +125,22 @@
   isolation: isolate;
 }
 
-/* Crisp subtle dark drop shadow so white hero typography reads cleanly over the peacock artwork */
+/* Crisp peacock-teal shadow + soft halo harmonizing with the feathers so white text reads clearly (no black, no red) */
 .hero-text-halo {
-  text-shadow: 0 1px 6px rgba(18, 24, 22, 0.55);
+  text-shadow:
+    0 1px 4px rgba(10, 52, 48, 0.9),
+    0 3px 14px rgba(14, 71, 66, 0.72),
+    0 0 22px rgba(14, 71, 66, 0.42);
+}
+
+/* Smooth translucent scrim that fades in behind hero typography once revealed */
+.hero-readability-scrim {
+  opacity: 0;
+  transition: opacity 0.95s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.peacock-hero.is-revealed .hero-readability-scrim {
+  opacity: 1;
 }
 
 .peacock-hero .rv {

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { RosePetals } from "./RosePetals";
 
@@ -66,19 +67,22 @@ function ShimmerCoupleName({
   delayed?: boolean;
 }) {
   const scale = Math.min(1, 9 / Math.max(1, name.length));
-  const fontSize = `calc(clamp(2.65rem, 9.6vw, 3.35rem) * ${scale})`;
+  const fontSize = `calc(clamp(3rem, 10.8vw, 3.7rem) * ${scale})`;
 
   return (
-    <span className="relative block leading-[1.06]">
+    <span className="relative block leading-[1.02]">
       <span
-        className="hero-text-halo relative z-[1] block font-[family-name:var(--font-script)] font-normal leading-[1.06] tracking-[0.02em] text-white"
-        style={{ fontSize }}
+        className="hero-text-halo relative z-[1] block font-[family-name:var(--font-cormorant)] italic font-semibold leading-[1.02] tracking-[0.02em] text-[#FFFDF7]"
+        style={{
+          fontSize,
+          filter: "drop-shadow(0 2px 10px rgba(10, 52, 48, 0.78))",
+        }}
       >
         {name}
       </span>
       <motion.span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2] block font-[family-name:var(--font-script)] font-normal leading-[1.06] tracking-[0.02em]"
+        className="pointer-events-none absolute inset-0 z-[2] block font-[family-name:var(--font-cormorant)] italic font-semibold leading-[1.02] tracking-[0.02em]"
         style={{
           fontSize,
           backgroundImage:
@@ -275,7 +279,7 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
         .filter(Boolean)
         .join(" ")}
       style={{
-        padding: "clamp(310px, 42svh, 400px) 16px 52px",
+        padding: "clamp(290px, 39svh, 385px) 16px 68px",
       }}
     >
       {/* Full-bleed animated peacock background video (100% clear, holds final open-fan frame) */}
@@ -290,8 +294,54 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
         style={{ objectPosition: "50% 38%" }}
       />
 
+      {/* Subtle jewel-toned peacock-teal glow behind typography so feathers stay vibrant and text pops */}
+      <div
+        aria-hidden="true"
+        className="hero-readability-scrim pointer-events-none absolute inset-0 z-[5]"
+        style={{
+          background:
+            "radial-gradient(ellipse 78% 44% at 50% 60%, rgba(14, 71, 66, 0.44) 0%, rgba(14, 71, 66, 0.22) 55%, transparent 82%), linear-gradient(to bottom, transparent 62%, rgba(14, 68, 64, 0.34) 84%, rgba(12, 58, 54, 0.56) 100%)",
+        }}
+      />
+
       {/* Subtle falling watercolor rose petals drifting over the scene */}
       <RosePetals count={14} />
+
+      {/* Centered Lord Krishna cutout crowning the open peacock feathers above the text */}
+      <div
+        className="rv pointer-events-none absolute left-1/2 z-[15] flex -translate-x-1/2 items-center justify-center"
+        style={{
+          top: "clamp(28px, 7svh, 66px)",
+          height: "clamp(168px, 24svh, 224px)",
+          aspectRatio: "394 / 678",
+          "--d": 0,
+        } as React.CSSProperties}
+      >
+        {/* Soft warm golden aura glow behind Krishna */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-[22%] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(255, 240, 196, 0.42) 0%, rgba(236, 200, 118, 0.16) 48%, transparent 74%)",
+          }}
+        />
+        <motion.div
+          animate={{ y: [0, -4, 0] }}
+          transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+          className="relative h-full w-full"
+        >
+          <Image
+            src="/images/krishna-cutout.png"
+            alt="Lord Krishna blessing the engagement beneath the peacock feather crown"
+            fill
+            unoptimized
+            priority
+            sizes="180px"
+            className="object-contain object-center select-none drop-shadow-[0_6px_14px_rgba(14,71,66,0.34)]"
+          />
+        </motion.div>
+      </div>
 
       {/* Centered Southern Serenade engagement typography stack revealing smoothly as the fan opens */}
       <div className="relative z-20 flex w-full max-w-[360px] flex-col items-center">
@@ -311,8 +361,11 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
               <path id="hero-engagement-arc" d="M 14 38 Q 160 4 306 38" />
             </defs>
             <text
-              fill="#FFFFFF"
-              className="font-[family-name:var(--font-cinzel)] text-[1.1rem] font-bold leading-[1.15] tracking-[0.06em] uppercase"
+              fill="#FFFDF7"
+              className="font-[family-name:var(--font-cinzel)] text-[1.08rem] font-bold leading-[1.15] tracking-[0.12em] uppercase"
+              style={{
+                filter: "drop-shadow(0 2px 6px rgba(10, 52, 48, 0.85))",
+              }}
             >
               <textPath
                 href="#hero-engagement-arc"
@@ -402,7 +455,7 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
           <div className="my-[3px] flex w-full max-w-[310px] items-center justify-center gap-[10px]">
             {/* Left double-hairline filigree wing: FRI */}
             <div className="flex flex-1 flex-col items-end">
-              <div className="flex w-full items-center justify-end gap-[4px]">
+              <div className="flex w-full items-center justify-end">
                 <span
                   aria-hidden="true"
                   className="h-[0.8px] flex-1"
@@ -411,17 +464,11 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
                       "linear-gradient(to right, transparent 0%, rgba(197,160,89,0.78) 100%)",
                   }}
                 />
-                <span
-                  aria-hidden="true"
-                  className="text-[5px] leading-none text-[#C5A059]"
-                >
-                  ◆
-                </span>
               </div>
               <span className="hero-text-halo py-[5px] pr-[3px] font-[family-name:var(--font-cinzel)] text-[11px] font-bold leading-none tracking-[0.26em] text-white uppercase">
                 FRI
               </span>
-              <div className="flex w-full items-center justify-end gap-[4px]">
+              <div className="flex w-full items-center justify-end">
                 <span
                   aria-hidden="true"
                   className="h-[0.8px] flex-1"
@@ -430,12 +477,6 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
                       "linear-gradient(to right, transparent 0%, rgba(197,160,89,0.78) 100%)",
                   }}
                 />
-                <span
-                  aria-hidden="true"
-                  className="text-[5px] leading-none text-[#C5A059]"
-                >
-                  ◆
-                </span>
               </div>
             </div>
 
@@ -517,13 +558,7 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
 
             {/* Right double-hairline filigree wing: 2027 */}
             <div className="flex flex-1 flex-col items-start">
-              <div className="flex w-full items-center justify-start gap-[4px]">
-                <span
-                  aria-hidden="true"
-                  className="text-[5px] leading-none text-[#C5A059]"
-                >
-                  ◆
-                </span>
+              <div className="flex w-full items-center justify-start">
                 <span
                   aria-hidden="true"
                   className="h-[0.8px] flex-1"
@@ -536,13 +571,7 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
               <span className="hero-text-halo py-[5px] pl-[3px] font-[family-name:var(--font-cinzel)] text-[11px] font-bold leading-none tracking-[0.24em] text-white uppercase">
                 2027
               </span>
-              <div className="flex w-full items-center justify-start gap-[4px]">
-                <span
-                  aria-hidden="true"
-                  className="text-[5px] leading-none text-[#C5A059]"
-                >
-                  ◆
-                </span>
+              <div className="flex w-full items-center justify-start">
                 <span
                   aria-hidden="true"
                   className="h-[0.8px] flex-1"
@@ -555,29 +584,29 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
             </div>
           </div>
 
-          <span className="hero-text-halo mt-[4px] font-[family-name:var(--font-cinzel)] text-[1.1rem] font-bold leading-[1.15] tracking-[0.06em] text-white uppercase">
+          <span className="hero-text-halo mt-[4px] font-[family-name:var(--font-cinzel)] text-[1.04rem] font-bold leading-[1.2] tracking-[0.12em] text-[#FFFDF7] uppercase">
             12:00 PM ONWARDS
           </span>
         </div>
 
         {/* 9. Location Pin & Venue Lockup */}
         <div
-          className="rv mt-[2px] flex max-w-[92%] flex-col items-center text-center"
+          className="rv mt-[4px] flex max-w-[96%] flex-col items-center text-center"
           style={{ "--d": 7 } as React.CSSProperties}
         >
-          <div className="mb-[2px]">
+          <div className="mb-[3px]">
             <svg
               viewBox="0 0 24 24"
-              width="14"
-              height="14"
-              fill="#FFFFFF"
+              width="15"
+              height="15"
+              fill="#FFFDF7"
               aria-hidden="true"
-              className="drop-shadow-[0_1px_4px_rgba(18,24,22,0.55)]"
+              className="drop-shadow-[0_2px_6px_rgba(10,52,48,0.85)]"
             >
               <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
             </svg>
           </div>
-          <p className="hero-text-halo font-[family-name:var(--font-cinzel)] text-[1.1rem] font-bold leading-[1.15] tracking-[0.06em] text-white uppercase">
+          <p className="hero-text-halo font-[family-name:var(--font-cinzel)] text-[1rem] font-bold leading-[1.2] tracking-[0.1em] text-[#FFFDF7] uppercase">
             SUBHEDAR EMPIRE, MANMAD
           </p>
         </div>
@@ -587,7 +616,7 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
       <button
         type="button"
         onClick={onScrollNext}
-        className="rv absolute bottom-[clamp(10px,2vh,18px)] left-1/2 z-20 flex -translate-x-1/2 cursor-pointer flex-col items-center gap-[2px] outline-none focus-visible:ring-2 focus-visible:ring-white"
+        className="rv absolute bottom-[clamp(14px,2.4vh,22px)] left-1/2 z-20 flex -translate-x-1/2 cursor-pointer flex-col items-center gap-[2px] outline-none focus-visible:ring-2 focus-visible:ring-white"
         style={{ "--d": 8 } as React.CSSProperties}
       >
         <motion.span
@@ -607,7 +636,7 @@ export function HeroSection({ isRevealed, onScrollNext }: HeroSectionProps) {
             strokeWidth="1.7"
             strokeLinecap="round"
             aria-hidden="true"
-            className="drop-shadow-[0_1px_4px_rgba(18,24,22,0.55)]"
+            className="drop-shadow-[0_1px_5px_rgba(10,52,48,0.82)]"
           >
             <path d="M1 1.5 L8 8 L15 1.5" />
           </svg>

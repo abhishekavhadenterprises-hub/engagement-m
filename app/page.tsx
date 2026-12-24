@@ -6,7 +6,6 @@ import { HeroSection } from "@/components/HeroSection";
 import { MomentsInTimeSection } from "@/components/MomentsInTimeSection";
 import { AuspiciousInvitationSection } from "@/components/AuspiciousInvitationSection";
 import { CelebrationVenueSection } from "@/components/CelebrationVenueSection";
-import { WeddingScheduleSection } from "@/components/WeddingScheduleSection";
 import { RsvpSection } from "@/components/RsvpSection";
 import { CountdownSection } from "@/components/CountdownSection";
 import { WeddingFooter } from "@/components/WeddingFooter";
@@ -64,9 +63,6 @@ export default function Home() {
 
         {/* Phase 5: Celebration Venue — Subhedar Empire, Manmad */}
         <CelebrationVenueSection />
-
-        {/* Phase 6: Timeline of Events — Wedding Schedule */}
-        <WeddingScheduleSection />
 
         {/* Phase 7: Save the Date — Interactive RSVP */}
         <RsvpSection />
